@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reels Automáticos - SaaS de Reels</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">R</div>
+        <div>
+          <strong>Reels Automáticos</strong>
+          <span>SaaS de conteúdo</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a class="active" href="#dashboard">Dashboard</a>
+        <a href="#cliente">Cliente</a>
+        <a href="#instagram">Instagram</a>
+        <a href="#musica">Música</a>
+        <a href="#gerador">Gerador</a>
+        <a href="#publicacao">Publicação</a>
+      </nav>
+    </aside>
+
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">MVP inicial</p>
+          <h1>Crie reels automáticos para clientes locais</h1>
+        </div>
+        <button class="primary-button" id="generateBtn">Gerar Reel</button>
+      </header>
+
+      <section class="grid" id="dashboard">
+        <article class="panel status-panel">
+          <div>
+            <p class="eyebrow">Cliente atual</p>
+            <h2 id="clientNamePreview">Clínica Sorriso Claro</h2>
+          </div>
+          <div class="status-list">
+            <span class="status done">Perfil criado</span>
+            <span class="status warning" id="instagramStatus">Instagram não conectado</span>
+            <span class="status idle">Aguardando aprovação</span>
+          </div>
+        </article>
+
+        <article class="panel metric">
+          <span>Reels este mês</span>
+          <strong>0</strong>
+        </article>
+
+        <article class="panel metric">
+          <span>Publicações agendadas</span>
+          <strong>0</strong>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <form class="panel form-panel" id="cliente">
+          <div class="section-heading">
+            <p class="eyebrow">Perfil do cliente</p>
+            <h2>Dados usados pela IA</h2>
+          </div>
+
+          <label>
+            Nome da empresa
+            <input id="companyName" value="Clínica Sorriso Claro" />
+          </label>
+
+          <label>
+            Nicho
+            <input id="niche" value="Dentista" />
+          </label>
+
+          <label>
+            Cidade
+            <input id="city" value="São Paulo" />
+          </label>
+
+          <label>
+            WhatsApp para CTA
+            <input id="whatsapp" value="(11) 99999-9999" />
+          </label>
+
+          <label>
+            Tom de comunicação
+            <select id="tone">
+              <option>Profissional e acolhedor</option>
+              <option>Direto e comercial</option>
+              <option>Educativo</option>
+              <option>Descontraído</option>
+            </select>
+          </label>
+        </form>
+
+        <section class="panel" id="instagram">
+          <div class="section-heading">
+            <p class="eyebrow">Conectar rede social</p>
+            <h2>Instagram</h2>
+          </div>
+
+          <div class="connect-box">
+            <div>
+              <strong>Instagram Business ou Creator</strong>
+              <p>O cliente vai autorizar seu app pela tela oficial da Meta. Depois disso, o sistema poderá publicar reels em nome dele.</p>
+            </div>
+            <button class="secondary-button" id="connectInstagramBtn" type="button">Conectar Instagram</button>
+          </div>
+
+          <div class="oauth-preview">
+            <span>OAuth URL configurada depois com:</span>
+            <code>META_APP_ID + REDIRECT_URI + instagram_business_content_publish</code>
+          </div>
+        </section>
+
+        <section class="panel" id="musica">
+          <div class="section-heading">
+            <p class="eyebrow">Biblioteca livre</p>
+            <h2>Música de fundo</h2>
+          </div>
+
+          <div class="music-library">
+            <label class="music-option selected">
+              <input type="radio" name="music" value="Leve e profissional" checked />
+              <span>
+                <strong>Leve e profissional</strong>
+                <small>Boa para dentistas, clínicas e negócios locais</small>
+              </span>
+            </label>
+
+            <label class="music-option">
+              <input type="radio" name="music" value="Animada e comercial" />
+              <span>
+                <strong>Animada e comercial</strong>
+                <small>Boa para promoções, ofertas e lançamentos</small>
+              </span>
+            </label>
+
+            <label class="music-option">
+              <input type="radio" name="music" value="Educativa e calma" />
+              <span>
+                <strong>Educativa e calma</strong>
+                <small>Boa para explicações e conteúdo de autoridade</small>
+              </span>
+            </label>
+          </div>
+
+          <label class="volume-control">
+            Volume da música
+            <input id="musicVolume" type="range" min="0" max="30" value="12" />
+            <span id="musicVolumeLabel">12%</span>
+          </label>
+
+          <div class="license-note">
+            No app real, esta biblioteca deve usar arquivos com licença comercial ou músicas enviadas pelo cliente com autorização.
+          </div>
+        </section>
+
+        <section class="panel output-panel" id="gerador">
+          <div class="section-heading">
+            <p class="eyebrow">Reel gerado</p>
+            <h2>Roteiro, CTA e legenda</h2>
+          </div>
+
+          <div class="output-block">
+            <span>Cenário</span>
+            <p id="sceneOutput">Consultório odontológico limpo, dentista olhando para a câmera, textos curtos na tela e chamada para avaliação.</p>
+          </div>
+
+          <div class="output-block">
+            <span>Fala do cliente</span>
+            <p id="scriptOutput">Você sabia que o clareamento dental precisa de avaliação profissional antes de começar? Aqui na Clínica Sorriso Claro, analisamos seu caso com cuidado para indicar o tratamento mais seguro para o seu sorriso.</p>
+          </div>
+
+          <div class="output-block">
+            <span>CTA</span>
+            <p id="ctaOutput">Chame no WhatsApp e agende sua avaliação.</p>
+          </div>
+
+          <div class="output-block">
+            <span>Legenda</span>
+            <p id="captionOutput">Quer saber se clareamento dental é indicado para você? Fale com nossa equipe e agende uma avaliação.</p>
+          </div>
+
+          <div class="output-block">
+            <span>Música de fundo</span>
+            <p id="musicOutput">Leve e profissional em volume 12%.</p>
+          </div>
+        </section>
+
+        <section class="panel publish-panel" id="publicacao">
+          <div class="section-heading">
+            <p class="eyebrow">Publicação</p>
+            <h2>Aprovar e postar</h2>
+          </div>
+
+          <div class="reel-preview">
+            <div class="phone-frame">
+              <div class="video-card">
+                <span>9:16</span>
+                <strong id="videoTitle">Clareamento dental seguro</strong>
+                <p id="videoSubtitle">Agende sua avaliação</p>
+                <small id="videoMusic">Música: Leve e profissional</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="publish-actions">
+            <button class="secondary-button" type="button">Salvar rascunho</button>
+            <button class="primary-button" type="button">Aprovar e publicar</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
