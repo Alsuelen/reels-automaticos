@@ -42,9 +42,8 @@ export async function GET(request: NextRequest) {
   form.set("redirect_uri", redirectUri);
   form.set("code", code);
 
-  const response = await fetch("https://api.instagram.com/oauth/access_token", {
-    body: form,
-    headers: {
+const response = await fetch("https://graph.facebook.com/v19.0/oauth/access_token", {
+  body: form,    headers: {
       "Content-Type": "application/x-www-form-urlencoded",
     },
     method: "POST",
